@@ -218,6 +218,7 @@
       for (var i = 0; i < lines.length; i++) {
         var line = lines[i].replace(/^\s+|\s+$/g, "");
         if (!line || line.charAt(0) === "#") { continue; }
+        if (line.indexOf(" ") !== -1) { continue; } // "CACHE MANIFEST" header
         if (/^[A-Z]+:$/.test(line)) { inCache = (line === "CACHE:"); continue; }
         if (!inCache) { continue; }
         files.push(new URL(line, manifestUrl).href);
