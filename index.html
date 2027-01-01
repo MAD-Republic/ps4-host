@@ -75,7 +75,6 @@
 
   var BASE = "./webkitty/";
   var CACHE_DIR = BASE + "includes/caches/";
-  var UPSTREAM = "https://gamerhack.github.io/g2all/";
 
   // Firmware ranges this host has a chain and a cache for.
   var RANGES = [
@@ -179,20 +178,21 @@
 
   var fw = detectedFirmware();
 
+  var SUPPORTED = "5.05, 6.72, 7.00-7.55, 8.00-8.52, 9.00-9.60, 10.00-10.71, 11.00-11.52, " +
+    "12.00-12.52, 13.00-13.52, 14.00-14.05";
+
   if (!fw) {
-    report("No PS4 detected. This page only runs inside the PlayStation 4 browser &mdash; open it there and it reads your " +
-      "firmware and starts by itself. It does nothing on a PC, phone or tablet.<br>" +
-      "If detection fails on the console, use the upstream host: " +
-      '<a href="' + UPSTREAM + '">gamerhack.github.io/g2all</a>', "err");
+    report("No PS4 detected. This page only runs inside the PlayStation 4 browser &mdash; open it there and it reads " +
+      "your firmware and starts by itself. It does nothing on a PC, phone or tablet.<br>" +
+      "Firmware this host has a jailbreak for: " + SUPPORTED + ".", "err");
     return;
   }
 
   var entry = rangeFor(fw);
 
   if (!entry) {
-    report("Firmware <b>" + fw + "</b> is not supported: there is no public browser chain for it. " +
-      "Do not update past 14.05 if you want the jailbreak.<br>Upstream host: " +
-      '<a href="' + UPSTREAM + '">gamerhack.github.io/g2all</a>', "err");
+    report("Firmware <b>" + fw + "</b> is not supported. There is no public browser chain for it, and this host only " +
+      "carries the ones that exist.<br>Firmware this host has a jailbreak for: " + SUPPORTED + ".", "err");
     return;
   }
 
