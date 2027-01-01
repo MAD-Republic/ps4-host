@@ -1,20 +1,21 @@
 # ps4-host
 
-A PlayStation 4 jailbreak host: open the page in the console's browser, pick the
-firmware, and the matching exploit chain runs and loads GoldHEN.
+A PlayStation 4 jailbreak host. Open the page in the console's browser and it
+reads the firmware, caches what it needs and starts the matching exploit chain,
+which then loads GoldHEN. There is nothing to pick and nothing to press.
 
 Live site: **https://mad-republic.github.io/ps4-host/**
 
-## How to use it
+## How it works
 
-1. On the PS4: **Settings → System Software → Console Information**. Note the firmware.
-2. Save your game and close every app. A jailbreak can crash or freeze the console.
-3. Open the console browser and go to the link above.
-4. Pick your firmware (the page also reads it from the console by itself), then
-   **Prepare offline cache** once, while online.
-5. After that the console can go offline and the same page still runs.
-6. Turn the console's automatic updates off, and do not sign in to PSN while the
-   jailbreak is running.
+1. Open the link in the PS4 browser. The page reads the firmware from the console.
+2. It caches that firmware's files by itself, so the console can run offline afterwards.
+3. It hands off to the exploit chain, which starts on its own after a short countdown.
+
+After a cold boot, open the page again. The jailbreak lasts until you power off.
+
+Turn the console's automatic updates off, and do not sign in to PSN while the
+jailbreak is running.
 
 ## Firmware
 
@@ -30,16 +31,19 @@ Live site: **https://mad-republic.github.io/ps4-host/**
 | 12.00 – 12.52 | Wobkot + Afterglow |
 | 13.00 – 13.52 | Slopkit + Relapse |
 | 14.00 – 14.02 | Slopkit + Afterglow |
+| 14.04 | Slopkit + Blackpool |
+| 14.05 | FontFace + Exlpo |
 
-Anything newer than 14.02 has no public browser chain in this build.
+Anything newer has no public browser chain.
 
 ## What is in here
 
-- `index.html` — the landing page: firmware buttons, status line, offline-cache
-  preparation, warning.
+- `index.html` — the page: logo, status line, detection, automatic offline
+  caching and hand-off. No buttons.
+- `assets/mad-republic-logo.png` — the logo.
 - `webkitty/` — [WebKitty](https://github.com/ArabPixel/WebKitty) by ArabPixel
   (AGPL-3.0), which runs the chains, the payload loader and the per-firmware
-  offline cache. Vendored unmodified except for the two changes listed in
+  offline cache. Vendored unmodified except for the changes listed in
   [NOTICE.md](NOTICE.md).
 
 ## Licence and credits
