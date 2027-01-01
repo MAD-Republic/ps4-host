@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>MAD Republic — PS4 JAILBREAK HOST</title>
 <style>
-  :root { color-scheme: dark; --crimson: #c8102e; --green: #22c55e; --text: #e8eaed; --muted: #8b949e; --line: #1c1c1c; }
+  :root { color-scheme: dark; --crimson: #c8102e; --green: #22c55e; --text: #e8eaed; --muted: #8b949e; }
   * { box-sizing: border-box; }
   html, body { background: #000; }
   body {
     margin: 0; color: var(--text); background: #000;
     font: 15px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    padding: 26px 18px 34px;
+    padding: 30px 18px 34px;
   }
-  main { max-width: 900px; margin: 0 auto; text-align: center; }
+  main { max-width: 760px; margin: 0 auto; text-align: center; }
 
   .brand { display: block; width: 238px; max-width: 82%; height: auto; margin: 0 auto 16px; }
 
@@ -21,38 +21,19 @@
     font-size: 21px; font-weight: 700; letter-spacing: 3px; margin: 0 0 10px;
     text-transform: uppercase;
   }
-  .rule { width: 64px; height: 3px; background: var(--crimson); margin: 0 auto 10px; border-radius: 2px; }
-  .select {
-    margin: 0 0 16px; font-size: 12.5px; letter-spacing: 2.2px; color: var(--muted); text-transform: uppercase;
-  }
-
-  .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto; }
-  button {
-    font: inherit; color: var(--text); background: #0a0a0a; border: 1px solid #262626;
-    border-radius: 8px; cursor: pointer; text-align: center; padding: 0 8px;
-    transition: border-color .15s ease, background .15s ease, color .15s ease;
-  }
-  button:hover, button:focus { border-color: #6b6b6b; background: #141414; outline: none; }
-  button.fw { width: 96px; height: 46px; font-size: 15px; font-weight: 600; letter-spacing: .4px; }
-  button.fw.active { border-color: var(--crimson); background: #1a0206; color: #fff; }
-  button.fw.crimson { border-color: var(--crimson); color: #ff5a72; }
-  button.fw.crimson.active { background: #1a0206; color: #fff; }
+  .rule { width: 64px; height: 3px; background: var(--crimson); margin: 0 auto 20px; border-radius: 2px; }
 
   .status {
-    display: inline-block; margin: 18px auto 0; padding: 9px 16px; border-radius: 999px;
-    font-size: 13px; border: 1px solid #1f3a29; background: #04120a; color: var(--green);
-    min-height: 36px; max-width: 100%;
+    display: block; margin: 0 auto; padding: 12px 18px; border-radius: 12px;
+    font-size: 13.5px; border: 1px solid #1f3a29; background: #04120a; color: var(--green);
+    min-height: 44px; max-width: 640px; text-align: center;
   }
   .status b { color: #eafff1; font-weight: 600; }
-  .status.err { border-color: #4a1218; background: #140306; color: #ff7b8c; }
+  .status.err { border-color: #4a1218; background: #140306; color: #ff8b9b; }
+  .status.err a { color: #ffb3bd; }
+  .status a { color: #9fe3b8; text-decoration: none; }
 
-  .manual { margin-top: 20px; padding-top: 16px; border-top: 1px solid #141414; }
-  .manual .select { margin-bottom: 12px; }
-  .row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-  .row button { height: 40px; padding: 0 16px; font-size: 13px; color: #d6d6d6; }
-  .row button span.c { color: #6f6f6f; font-size: 11.5px; margin-left: 8px; }
-
-  footer { margin-top: 22px; border-top: 1px solid #161616; padding-top: 14px; font-size: 12px; color: #7a7a7a; line-height: 1.65; }
+  footer { margin-top: 26px; border-top: 1px solid #161616; padding-top: 14px; font-size: 12px; color: #7a7a7a; line-height: 1.65; }
   footer .risk { color: #b9b9b9; }
   footer .risk strong { color: #ff5a72; font-weight: 600; }
   footer .credit { margin-top: 8px; color: #6f6f6f; letter-spacing: .3px; }
@@ -70,30 +51,21 @@
   <h1>PS4 Jailbreak Host</h1>
   <div class="rule"></div>
 
-  <div id="status" class="status">Ready</div>
-
-  <div class="manual">
-    <p class="select">Manual &mdash; select your firmware</p>
-    <div class="grid" id="fwGrid"></div>
-
-    <div class="row">
-      <button id="autoBtn" type="button">Auto-detect<span class="c">clear my pick</span></button>
-      <button id="primeBtn" type="button">Prepare offline cache<span class="c">for the console's firmware</span></button>
-    </div>
-  </div>
+  <div id="status" class="status">Starting&hellip;</div>
 
   <footer>
     <div class="risk">
       <strong>Run this at your own risk.</strong>
       Save your game and close every app first. The jailbreak lasts until you power off, so open this page again after a cold boot.
       Do not sign in to PSN while it runs, and keep the console's automatic updates off. Only run it on a console you own,
-      on a firmware listed above.
+      on a supported firmware.
     </div>
     <div class="credit">
-      Payload by SiSTRo &middot; GoldHEN &middot; hosted by <span class="brandname"><span class="m">MAD</span> <span class="r">Republic</span></span><br>
+      Payload by SiSTRo &middot; GoldHEN &middot; hosted by
+      <span class="brandname"><span class="m">MAD</span> <span class="r">Republic</span></span><br>
       Chains and payloads by their authors &middot; host software <a href="https://github.com/ArabPixel/WebKitty">WebKitty</a> (AGPL-3.0) &middot;
       <a href="./NOTICE.md">notices</a> &middot; <a href="https://github.com/MAD-Republic/ps4-host">source</a>
-</div>
+    </div>
   </footer>
 </main>
 
@@ -103,26 +75,26 @@
 
   var BASE = "./webkitty/";
   var CACHE_DIR = BASE + "includes/caches/";
+  var UPSTREAM = "https://gamerhack.github.io/g2all/";
 
-  // label is what the button shows; pin is the firmware version WebKitty is told
-  // to use (every version in the label's range shares one chain and one cache).
-  var FIRMWARES = [
-    { label: "5.05",  pin: "5.05",  page: "cache473-507.html",   chain: "BPF Double Free" },
-    { label: "6.72",  pin: "6.72",  page: "cache6xx.html",       chain: "Bad Hoist / CSSFontFace" },
-    { label: "7.xx",  pin: "7.55",  page: "cache7xx.html",       chain: "PSFree + Lapse" },
-    { label: "8.xx",  pin: "8.52",  page: "cache8xx.html",       chain: "PSFree + Lapse" },
-    { label: "9.00",  pin: "9.00",  page: "cache9xx.html",       chain: "PSFree + Lapse", crimson: true },
-    { label: "10.xx", pin: "10.71", page: "cache10xx.html",      chain: "Wobkot / Slopkit" },
-    { label: "11.xx", pin: "11.52", page: "cache11xx.html",      chain: "Wobkot / Slopkit" },
-    { label: "12.xx", pin: "12.52", page: "cache12xx.html",      chain: "Wobkot + Afterglow" },
-    { label: "13.xx", pin: "13.52", page: "cache1302-1352.html", chain: "Slopkit + Relapse" },
-    { label: "14.00", pin: "14.00", page: "cache140x.html",      chain: "Slopkit + Afterglow" },
-    { label: "14.02", pin: "14.02", page: "cache140x.html",      chain: "Slopkit + Afterglow" }
+  // Firmware ranges this host has a chain and a cache for.
+  var RANGES = [
+    { min: 4.50, max: 5.07,  page: "cache473-507.html",   label: "5.05" },
+    { min: 6.00, max: 6.72,  page: "cache6xx.html",       label: "6.72" },
+    { min: 7.00, max: 7.55,  page: "cache7xx.html",       label: "7.xx" },
+    { min: 8.00, max: 8.52,  page: "cache8xx.html",       label: "8.xx" },
+    { min: 9.00, max: 9.60,  page: "cache9xx.html",       label: "9.00" },
+    { min: 10.00, max: 10.71, page: "cache10xx.html",     label: "10.xx" },
+    { min: 11.00, max: 11.52, page: "cache11xx.html",     label: "11.xx" },
+    { min: 12.00, max: 12.52, page: "cache12xx.html",     label: "12.xx" },
+    { min: 13.00, max: 13.00, page: "cache1300.html",     label: "13.00" },
+    { min: 13.02, max: 13.52, page: "cache1302-1352.html", label: "13.xx" },
+    { min: 14.00, max: 14.02, page: "cache140x.html",     label: "14.00-14.02" },
+    { min: 14.04, max: 14.04, page: "cache1404.html",     label: "14.04" },
+    { min: 14.05, max: 14.05, page: "cache1405.html",     label: "14.05" }
   ];
 
   var statusEl = document.getElementById("status");
-  var grid = document.getElementById("fwGrid");
-  var selected = null;
 
   function report(html, cls) {
     statusEl.className = "status" + (cls ? " " + cls : "");
@@ -134,61 +106,18 @@
     return m ? m[1] : null;
   }
 
-  function store(key, value) { try { window.sessionStorage.setItem(key, value); return true; } catch (e) { return false; } }
-  function readStore(key) { try { return window.sessionStorage.getItem(key); } catch (e) { return null; } }
-  function clearStore(key) { try { window.sessionStorage.removeItem(key); } catch (e) {} }
-
-  function entryFor(pin) {
-    for (var i = 0; i < FIRMWARES.length; i++) {
-      if (FIRMWARES[i].pin === pin) { return FIRMWARES[i]; }
+  function rangeFor(fw) {
+    var n = parseFloat(fw);
+    if (isNaN(n)) { return null; }
+    for (var i = 0; i < RANGES.length; i++) {
+      if (n >= RANGES[i].min && n <= RANGES[i].max) { return RANGES[i]; }
     }
     return null;
   }
 
-  function paint() {
-    var buttons = grid.getElementsByTagName("button");
-    for (var i = 0; i < buttons.length; i++) {
-      var b = buttons[i];
-      var on = b.getAttribute("data-fw") === selected;
-      b.className = "fw" + (b.getAttribute("data-crimson") ? " crimson" : "") + (on ? " active" : "");
-    }
-  }
-
-  function pick(entry) {
-    selected = entry.pin;
-    store("fwOverride", entry.pin);
-    paint();
-    report("Ready &mdash; <b>" + entry.label + "</b> &middot; " + entry.chain + ". Opening the host&hellip;");
-    window.location.href = BASE + "index.html";
-  }
-
-  function buildGrid() {
-    for (var i = 0; i < FIRMWARES.length; i++) {
-      (function (entry) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "fw" + (entry.crimson ? " crimson" : "");
-        b.setAttribute("data-fw", entry.pin);
-        b.setAttribute("title", entry.chain);
-        if (entry.crimson) { b.setAttribute("data-crimson", "1"); }
-        b.textContent = entry.label;
-        b.onclick = function () { pick(entry); };
-        grid.appendChild(b);
-      })(FIRMWARES[i]);
-    }
-  }
-
-  document.getElementById("autoBtn").onclick = function () {
-    clearStore("fwOverride");
-    selected = null;
-    paint();
-    report("Ready &mdash; auto-detect. Opening the host&hellip;");
-    window.location.href = BASE + "index.html";
-  };
-
-  // Read the cache page for a firmware, find its AppCache manifest, and fetch
-  // every file it lists so the console can run offline afterwards.
-  function manifestFor(entry) {
+  // Read the cache page for a range, follow its AppCache manifest, fetch every
+  // file it lists, so the console can run again with the network off.
+  function primeCache(entry) {
     var pageUrl = new URL(CACHE_DIR + entry.page, window.location.href).href;
     return fetch(pageUrl).then(function (r) {
       if (!r.ok) { throw new Error("cache page HTTP " + r.status); }
@@ -201,101 +130,75 @@
         if (!r.ok) { throw new Error("manifest HTTP " + r.status); }
         return r.text();
       }).then(function (text) {
-        var lines = text.split(/\r?\n/), inCache = true, out = [];
+        var lines = text.split(/\r?\n/), inCache = true, files = [];
         for (var i = 0; i < lines.length; i++) {
           var line = lines[i].replace(/^\s+|\s+$/g, "");
           if (!line || line.charAt(0) === "#") { continue; }
           if (line.indexOf(" ") !== -1) { continue; } // "CACHE MANIFEST" header
           if (/^[A-Z]+:$/.test(line)) { inCache = (line === "CACHE:"); continue; }
           if (!inCache) { continue; }
-          out.push(new URL(line, manifestUrl).href);
+          files.push(new URL(line, manifestUrl).href);
         }
-        return out;
+        return files;
+      });
+    }).then(function (files) {
+      if (!files.length) { return; }
+      return new Promise(function (resolve) {
+        var started = 0, finished = 0, failed = 0, WORKERS = 4;
+
+        function worker() {
+          if (started >= files.length) { return; }
+          var url = files[started];
+          started++;
+          fetch(url, { cache: "default" }).then(function (r) {
+            if (!r.ok) { failed++; }
+          }, function () {
+            failed++;
+          }).then(function () {
+            finished++;
+            report("Firmware <b>" + entry.label + "</b> &mdash; caching for offline use: " +
+              finished + " of " + files.length + " files&hellip;");
+            if (finished >= files.length) { resolve(); } else { worker(); }
+          });
+        }
+
+        for (var w = 0; w < WORKERS && w < files.length; w++) { worker(); }
       });
     });
   }
 
-  function primeCache(entries, label) {
-    report("Reading the cache list&hellip;");
-    Promise.all(entries.map(manifestFor)).then(function (lists) {
-      var files = [], seen = {};
-      for (var i = 0; i < lists.length; i++) {
-        for (var j = 0; j < lists[i].length; j++) {
-          var u = lists[i][j];
-          if (!seen[u]) { seen[u] = 1; files.push(u); }
-        }
-      }
-      if (!files.length) { report("Nothing to cache: the manifests listed no files.", "err"); return; }
-
-      var started = 0, finished = 0, failed = [];
-      var WORKERS = 4;
-
-      function summary() {
-        var ok = files.length - failed.length;
-        if (failed.length) {
-          report("Offline cache incomplete for <b>" + label + "</b>: " + ok + " of " + files.length +
-            " files.<br>Failed: " + failed.slice(0, 5).join(", ") +
-            (failed.length > 5 ? " and " + (failed.length - 5) + " more" : ""), "err");
-        } else {
-          report("Ready &mdash; offline cache complete for <b>" + label + "</b>: " + ok + " of " +
-            files.length + " files stored. You can turn the internet off now.", "");
-        }
-      }
-
-      function worker() {
-        if (started >= files.length) { return; }
-        var url = files[started];
-        started++;
-        fetch(url, { cache: "default" }).then(function (r) {
-          if (!r.ok) { failed.push(url.split("/").pop() + " (" + r.status + ")"); }
-        }, function () {
-          failed.push(url.split("/").pop() + " (network)");
-        }).then(function () {
-          finished++;
-          report("Caching <b>" + label + "</b>: " + finished + " of " + files.length + " files&hellip;");
-          if (finished >= files.length) { summary(); } else { worker(); }
-        });
-      }
-
-      for (var w = 0; w < WORKERS && w < files.length; w++) { worker(); }
-    }, function (err) {
-      report("Could not prepare the cache: " + err.message + ".", "err");
-    });
-  }
-
-  document.getElementById("primeBtn").onclick = function () {
-    var pin = selected || detectedFirmware();
-    var entry = pin ? entryFor(pin) : null;
-    if (entry) { primeCache([entry], entry.label); return; }
-    // No firmware known (not on the console yet): cache every chain in one go.
-    primeCache(FIRMWARES, "all firmwares");
-  };
-
-  buildGrid();
-
-  var detected = detectedFirmware();
-  var stored = readStore("fwOverride");
-  if (stored) { selected = stored; }
-  paint();
-
-  if (detected) {
-    // Straight in, the way GamerHack does it: no firmware pick, no start button.
+  function handOff() {
     try {
       if (window.localStorage.getItem("autoJb") === null) { window.localStorage.setItem("autoJb", "true"); }
+      if (!window.localStorage.getItem("color")) { window.localStorage.setItem("color", "noir"); }
+      if (!window.localStorage.getItem("theme")) { window.localStorage.setItem("theme", "index"); }
     } catch (e) {}
-    report("Console detected &mdash; firmware <b>" + detected + "</b>. Starting the host&hellip;");
-    window.setTimeout(function () { window.location.replace(BASE + "index.html"); }, 250);
-  } else if (stored && entryFor(stored)) {
-    report("Ready &mdash; pinned to <b>" + entryFor(stored).label + "</b>. Open this page on the PS4 to run it.");
-  } else {
-    report("Ready &mdash; open this page on the PS4 and it starts by itself. No console here, so use the buttons below.");
+    report("Starting the host&hellip;");
+    window.setTimeout(function () { window.location.replace(BASE + "index.html"); }, 300);
   }
 
-  // Keep WebKitty's own UI dark by default.
-  try {
-    if (!window.localStorage.getItem("color")) { window.localStorage.setItem("color", "noir"); }
-    if (!window.localStorage.getItem("theme")) { window.localStorage.setItem("theme", "index"); }
-  } catch (e) {}
+  var fw = detectedFirmware();
+
+  if (!fw) {
+    report("No PS4 detected. This page only runs inside the PlayStation 4 browser &mdash; open it there and it reads your " +
+      "firmware and starts by itself. It does nothing on a PC, phone or tablet.<br>" +
+      "If detection fails on the console, use the upstream host: " +
+      '<a href="' + UPSTREAM + '">gamerhack.github.io/g2all</a>', "err");
+    return;
+  }
+
+  var entry = rangeFor(fw);
+
+  if (!entry) {
+    report("Firmware <b>" + fw + "</b> is not supported: there is no public browser chain for it. " +
+      "Do not update past 14.05 if you want the jailbreak.<br>Upstream host: " +
+      '<a href="' + UPSTREAM + '">gamerhack.github.io/g2all</a>', "err");
+    return;
+  }
+
+  report("Console detected &mdash; firmware <b>" + fw + "</b>. Preparing the offline cache&hellip;");
+
+  primeCache(entry).then(handOff, function () { handOff(); });
 })();
 </script>
 </body>
