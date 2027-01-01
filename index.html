@@ -226,31 +226,38 @@
       if (!files.length) { throw new Error("manifest listed no files"); }
       return files;
     }).then(function (list) {
-      var done = 0, failed = [];
-      function next() {
-        if (done >= list.length) {
-          var summary = "Offline cache ready for <b>" + version + "</b>: " + (list.length - failed.length) +
-            " of " + list.length + " files stored in the browser cache.";
-          if (failed.length) {
-            summary += "<br>Failed: " + failed.slice(0, 5).join(", ") + (failed.length > 5 ? " and " + (failed.length - 5) + " more" : "");
-            report(summary, "err");
-          } else {
-            report(summary + "<br>Now open the host and run the jailbreak. After that you can turn the internet off.", "ok");
-          }
-          return;
+      var started = 0, finished = 0, failed = [];
+      var WORKERS = 4;
+
+      function summary() {
+        var ok = list.length - failed.length;
+        var text = "Offline cache ready for <b>" + version + "</b>: " + ok + " of " + list.length + " files stored in the browser cache.";
+        if (failed.length) {
+          text = "Offline cache incomplete for <b>" + version + "</b>: " + ok + " of " + list.length + " files." +
+            "<br>Failed: " + failed.slice(0, 5).join(", ") +
+            (failed.length > 5 ? " and " + (failed.length - 5) + " more" : "");
+          report(text, "err");
+        } else {
+          report(text + "<br>Open the host and run the jailbreak. After that you can turn the internet off.", "ok");
         }
-        var url = list[done];
-        done++;
-        report("Caching <b>" + version + "</b>: " + done + " of " + list.length + " files&hellip;");
+      }
+
+      function worker() {
+        if (started >= list.length) { return; }
+        var url = list[started];
+        started++;
         fetch(url, { cache: "default" }).then(function (r) {
           if (!r.ok) { failed.push(url.split("/").pop() + " (" + r.status + ")"); }
-          next();
         }, function () {
           failed.push(url.split("/").pop() + " (network)");
-          next();
+        }).then(function () {
+          finished++;
+          report("Caching <b>" + version + "</b>: " + finished + " of " + list.length + " files&hellip;");
+          if (finished >= list.length) { summary(); } else { worker(); }
         });
       }
-      next();
+
+      for (var w = 0; w < WORKERS && w < list.length; w++) { worker(); }
     }, function (err) {
       report("Could not prepare the cache: " + err.message + ".", "err");
     });
