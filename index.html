@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>PS4 Host</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #0b0d10; color: #e6e8eb;
+    font: 16px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 24px 16px 40px;
+  }
+  main { max-width: 780px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: .3px; }
+  .sub { margin: 0 0 18px; color: #8b949e; font-size: 14px; }
+  .status {
+    border: 1px solid #232a33; background: #12161b; border-radius: 10px;
+    padding: 12px 14px; font-size: 14px; color: #c9d1d9; margin-bottom: 18px;
+    min-height: 44px;
+  }
+  .status b { color: #fff; }
+  .status.ok { border-color: #1f6f43; color: #7ee2a8; }
+  .status.err { border-color: #7f2b2b; color: #ff9b9b; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  button {
+    font: inherit; color: #e6e8eb; background: #161b22; border: 1px solid #2b323c;
+    border-radius: 10px; padding: 12px 10px; cursor: pointer; text-align: left;
+    min-height: 56px; transition: border-color .15s ease, background .15s ease;
+  }
+  button:hover, button:focus { border-color: #3d7dd6; background: #1b2330; outline: none; }
+  button .v { display: block; font-size: 16px; font-weight: 600; }
+  button .c { display: block; font-size: 11px; color: #8b949e; margin-top: 3px; }
+  button.active { border-color: #3d7dd6; background: #17202c; }
+  button.wide { text-align: center; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .row button { flex: 1 1 220px; }
+  .warn {
+    margin-top: 22px; border: 1px solid #5a3a12; background: #191307; color: #e8c88a;
+    border-radius: 10px; padding: 14px; font-size: 13px;
+  }
+  .warn strong { color: #ffd38a; }
+  footer { margin-top: 24px; font-size: 12px; color: #6e7681; line-height: 1.6; }
+  footer a { color: #7aa7e0; text-decoration: none; }
+  ol { margin: 8px 0 0; padding-left: 20px; font-size: 13px; color: #c9d1d9; }
+  ol li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>PS4 Host</h1>
+  <p class="sub">Pick the firmware your console is on, then run the jailbreak from the browser.</p>
+
+  <div id="status" class="status">Checking console&hellip;</div>
+
+  <div class="grid" id="fwGrid"></div>
+
+  <div class="row">
+    <button id="autoBtn" class="wide" type="button">
+      <span class="v">Auto-detect</span>
+      <span class="c">clear my pick and let the page read the console</span>
+    </button>
+    <button id="primeBtn" class="wide" type="button">
+      <span class="v">Prepare offline cache</span>
+      <span class="c">download everything for the picked firmware</span>
+    </button>
+  </div>
+
+  <div class="warn">
+    <strong>Run this at your own risk.</strong>
+    <ol>
+      <li>A jailbreak can crash or freeze the console. Save your game and close every app first.</li>
+      <li>It lasts until you power off. After a cold boot, open this page again.</li>
+      <li>Do not sign in to PSN while it is running, and keep the console's automatic updates off.</li>
+      <li>Only run it on a console you own, on firmware listed below. Newer firmware has no public method.</li>
+    </ol>
+  </div>
+
+  <footer>
+    Built on <a href="https://github.com/ArabPixel/WebKitty" target="_blank" rel="noopener">WebKitty</a> by ArabPixel (AGPL-3.0).
+    Exploit chains by their authors: PSFree and Lapse (abc), CSSFontFace (Nathan Fargo, ufm42), Slopkit (Jordy, Sonic-Iso),
+    Afterglow (well0nez, m0zz), Bad Hoist (Fire30), BPF Double Free (qwertyoruiopz), 6.7x kernel (sleirsgoevy),
+    Netctrl (TheFlow), GoldHEN (GoldHEN team).
+    <br>Source and licences: <a href="./NOTICE.md">NOTICE</a> &middot; <a href="https://github.com/MAD-Republic/ps4-host">repository</a>.
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var BASE = "./webkitty/";
+  var CACHE_DIR = BASE + "includes/caches/";
+
+  // Every entry here is a firmware WebKitty has a chain for.
+  var FIRMWARES = [
+    { v: "5.05",  chain: "BPF Double Free",     page: "cache473-507.html" },
+    { v: "6.72",  chain: "Bad Hoist / CSSFontFace", page: "cache6xx.html" },
+    { v: "7.00",  chain: "PSFree + Lapse",      page: "cache7xx.html" },
+    { v: "7.55",  chain: "PSFree + Lapse",      page: "cache7xx.html" },
+    { v: "8.00",  chain: "PSFree + Lapse",      page: "cache8xx.html" },
+    { v: "8.52",  chain: "PSFree + Lapse",      page: "cache8xx.html" },
+    { v: "9.00",  chain: "PSFree / CSSFontFace", page: "cache9xx.html" },
+    { v: "9.60",  chain: "PSFree + Lapse",      page: "cache9xx.html" },
+    { v: "10.00", chain: "Wobkot / Slopkit",    page: "cache10xx.html" },
+    { v: "10.71", chain: "Wobkot / Slopkit",    page: "cache10xx.html" },
+    { v: "11.00", chain: "Wobkot / Slopkit",    page: "cache11xx.html" },
+    { v: "11.52", chain: "Wobkot / Slopkit",    page: "cache11xx.html" },
+    { v: "12.00", chain: "Wobkot + Afterglow",  page: "cache12xx.html" },
+    { v: "12.52", chain: "Wobkot + Afterglow",  page: "cache12xx.html" },
+    { v: "13.00", chain: "Slopkit + Relapse",   page: "cache1300.html" },
+    { v: "13.02", chain: "Slopkit + Relapse",   page: "cache1302-1352.html" },
+    { v: "13.52", chain: "Slopkit + Relapse",   page: "cache1302-1352.html" },
+    { v: "14.00", chain: "Slopkit + Afterglow", page: "cache140x.html" },
+    { v: "14.02", chain: "Slopkit + Afterglow", page: "cache140x.html" }
+  ];
+
+  var statusEl = document.getElementById("status");
+  var primeEl = document.getElementById("primeBtn");
+  var grid = document.getElementById("fwGrid");
+  var selected = null;
+
+  function setStatus(html, cls) {
+    statusEl.className = "status" + (cls ? " " + cls : "");
+    statusEl.innerHTML = html;
+  }
+
+  function detectedFirmware() {
+    var m = navigator.userAgent.match(/PlayStation 4\/([0-9]+\.[0-9]+)/);
+    return m ? m[1] : null;
+  }
+
+  function store(key, value) {
+    try { window.sessionStorage.setItem(key, value); return true; } catch (e) { return false; }
+  }
+  function readStore(key) {
+    try { return window.sessionStorage.getItem(key); } catch (e) { return null; }
+  }
+  function clearStore(key) {
+    try { window.sessionStorage.removeItem(key); } catch (e) {}
+  }
+
+  function paint() {
+    var buttons = grid.getElementsByTagName("button");
+    for (var i = 0; i < buttons.length; i++) {
+      if (buttons[i].getAttribute("data-fw") === selected) {
+        buttons[i].className = "active";
+      } else {
+        buttons[i].className = "";
+      }
+    }
+  }
+
+  function pick(entry) {
+    selected = entry.v;
+    store("fwOverride", entry.v);
+    paint();
+    setStatus("Selected <b>" + entry.v + "</b> &mdash; " + entry.chain + ". Opening the host&hellip;", "ok");
+    window.location.href = BASE + "index.html";
+  }
+
+  function buildGrid() {
+    for (var i = 0; i < FIRMWARES.length; i++) {
+      (function (entry) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("data-fw", entry.v);
+        b.innerHTML = '<span class="v">' + entry.v + '</span><span class="c">' + entry.chain + "</span>";
+        b.onclick = function () { pick(entry); };
+        grid.appendChild(b);
+      })(FIRMWARES[i]);
+    }
+  }
+
+  document.getElementById("autoBtn").onclick = function () {
+    clearStore("fwOverride");
+    selected = null;
+    paint();
+    setStatus("Auto-detect on. Opening the host&hellip;", "ok");
+    window.location.href = BASE + "index.html";
+  };
+
+  // Read the cache page for a firmware, find its AppCache manifest, and fetch
+  // every file it lists so the console can run offline afterwards.
+  function primeCache(version) {
+    var entry = null;
+    for (var i = 0; i < FIRMWARES.length; i++) {
+      if (FIRMWARES[i].v === version) { entry = FIRMWARES[i]; }
+    }
+    if (!entry) { setStatus("Pick a firmware first, then press prepare offline cache.", "err"); return; }
+
+    var pageUrl = new URL(CACHE_DIR + entry.page, window.location.href).href;
+    var files = [];
+    var manifestUrl = null;
+
+    function report(text, cls) {
+      statusEl.className = "status" + (cls ? " " + cls : "");
+      statusEl.innerHTML = text;
+    }
+
+    report("Reading the cache list for <b>" + version + "</b>&hellip;");
+
+    fetch(pageUrl).then(function (r) {
+      if (!r.ok) { throw new Error("cache page HTTP " + r.status); }
+      return r.text();
+    }).then(function (html) {
+      var m = html.match(/manifest="([^"]+)"/);
+      if (!m) { throw new Error("no manifest on the cache page"); }
+      manifestUrl = new URL(m[1], pageUrl).href;
+      return fetch(manifestUrl);
+    }).then(function (r) {
+      if (!r.ok) { throw new Error("manifest HTTP " + r.status); }
+      return r.text();
+    }).then(function (text) {
+      var lines = text.split(/\r?\n/);
+      var inCache = true;
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i].replace(/^\s+|\s+$/g, "");
+        if (!line || line.charAt(0) === "#") { continue; }
+        if (/^[A-Z]+:$/.test(line)) { inCache = (line === "CACHE:"); continue; }
+        if (!inCache) { continue; }
+        files.push(new URL(line, manifestUrl).href);
+      }
+      if (!files.length) { throw new Error("manifest listed no files"); }
+      return files;
+    }).then(function (list) {
+      var done = 0, failed = [];
+      function next() {
+        if (done >= list.length) {
+          var summary = "Offline cache ready for <b>" + version + "</b>: " + (list.length - failed.length) +
+            " of " + list.length + " files stored in the browser cache.";
+          if (failed.length) {
+            summary += "<br>Failed: " + failed.slice(0, 5).join(", ") + (failed.length > 5 ? " and " + (failed.length - 5) + " more" : "");
+            report(summary, "err");
+          } else {
+            report(summary + "<br>Now open the host and run the jailbreak. After that you can turn the internet off.", "ok");
+          }
+          return;
+        }
+        var url = list[done];
+        done++;
+        report("Caching <b>" + version + "</b>: " + done + " of " + list.length + " files&hellip;");
+        fetch(url, { cache: "default" }).then(function (r) {
+          if (!r.ok) { failed.push(url.split("/").pop() + " (" + r.status + ")"); }
+          next();
+        }, function () {
+          failed.push(url.split("/").pop() + " (network)");
+          next();
+        });
+      }
+      next();
+    }, function (err) {
+      report("Could not prepare the cache: " + err.message + ".", "err");
+    });
+  }
+
+  primeEl.onclick = function () {
+    var version = selected || detectedFirmware();
+    if (!version) { setStatus("Pick a firmware first, then press prepare offline cache.", "err"); return; }
+    primeCache(version);
+  };
+
+  buildGrid();
+
+  var detected = detectedFirmware();
+  var stored = readStore("fwOverride");
+  if (stored) { selected = stored; }
+  paint();
+
+  if (detected) {
+    setStatus("Console reported firmware <b>" + detected + "</b>. " +
+      (stored ? "Pinned to <b>" + stored + "</b>." : "Pick it below to run, or just open the host."), "ok");
+  } else if (stored) {
+    setStatus("Pinned to <b>" + stored + "</b>. Open this page on the PS4 to run it.", "ok");
+  } else {
+    setStatus("No console detected. On the PS4 this reads the firmware by itself; the buttons are for pinning it manually.");
+  }
+
+  // Keep WebKitty's own UI dark by default.
+  try {
+    if (!window.localStorage.getItem("color")) { window.localStorage.setItem("color", "noir"); }
+    if (!window.localStorage.getItem("theme")) { window.localStorage.setItem("theme", "index"); }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
