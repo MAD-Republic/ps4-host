@@ -3,52 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>PS4 Host</title>
+<title>MAD REPUBLIC — PS4 Host</title>
 <style>
-  :root { color-scheme: dark; }
+  :root { color-scheme: dark; --accent: #f5a524; --bg: #06080b; --panel: #10141a; --line: #1e2530; --text: #e6e8eb; --muted: #8b949e; }
   * { box-sizing: border-box; }
   body {
-    margin: 0; background: #0b0d10; color: #e6e8eb;
-    font: 16px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    padding: 24px 16px 40px;
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 16px 16px 32px;
   }
-  main { max-width: 780px; margin: 0 auto; }
-  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: .3px; }
-  .sub { margin: 0 0 18px; color: #8b949e; font-size: 14px; }
+  main { max-width: 1000px; margin: 0 auto; }
+
+  .brand { display: flex; justify-content: center; margin: 2px 0 10px; }
+  .brand svg { height: 52px; width: auto; max-width: 100%; display: block; }
+
+  .hero { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #06080b; }
+  .hero svg { display: block; width: 100%; height: auto; }
+
+  h1 { font-size: 17px; margin: 0 0 2px; text-align: center; letter-spacing: .6px; font-weight: 600; }
+  .sub { margin: 0 0 12px; color: var(--muted); font-size: 13px; text-align: center; }
+
   .status {
-    border: 1px solid #232a33; background: #12161b; border-radius: 10px;
-    padding: 12px 14px; font-size: 14px; color: #c9d1d9; margin-bottom: 18px;
-    min-height: 44px;
+    border: 1px solid var(--line); background: var(--panel); border-radius: 10px;
+    padding: 10px 13px; font-size: 13.5px; color: #c9d1d9; margin-bottom: 12px; min-height: 42px;
   }
   .status b { color: #fff; }
-  .status.ok { border-color: #1f6f43; color: #7ee2a8; }
+  .status.ok { border-color: #6b5320; color: #f0c877; }
   .status.err { border-color: #7f2b2b; color: #ff9b9b; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
   button {
-    font: inherit; color: #e6e8eb; background: #161b22; border: 1px solid #2b323c;
-    border-radius: 10px; padding: 12px 10px; cursor: pointer; text-align: left;
-    min-height: 56px; transition: border-color .15s ease, background .15s ease;
+    font: inherit; color: var(--text); background: #0f141b; border: 1px solid #232b36;
+    border-radius: 9px; padding: 9px 10px; cursor: pointer; text-align: left;
+    min-height: 50px; transition: border-color .15s ease, background .15s ease;
   }
-  button:hover, button:focus { border-color: #3d7dd6; background: #1b2330; outline: none; }
-  button .v { display: block; font-size: 16px; font-weight: 600; }
-  button .c { display: block; font-size: 11px; color: #8b949e; margin-top: 3px; }
-  button.active { border-color: #3d7dd6; background: #17202c; }
-  button.wide { text-align: center; }
-  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-  .row button { flex: 1 1 220px; }
+  button:hover, button:focus { border-color: var(--accent); background: #151b24; outline: none; }
+  button .v { display: block; font-size: 15px; font-weight: 600; letter-spacing: .2px; }
+  button .c { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+  button.active { border-color: var(--accent); background: #1b1710; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .row button { flex: 1 1 240px; text-align: center; }
   .warn {
-    margin-top: 22px; border: 1px solid #5a3a12; background: #191307; color: #e8c88a;
-    border-radius: 10px; padding: 14px; font-size: 13px;
+    margin-top: 14px; border: 1px solid #4d3a12; background: #120e05; color: #dcbe86;
+    border-radius: 10px; padding: 12px 14px; font-size: 12.5px;
   }
-  .warn strong { color: #ffd38a; }
-  footer { margin-top: 24px; font-size: 12px; color: #6e7681; line-height: 1.6; }
-  footer a { color: #7aa7e0; text-decoration: none; }
-  ol { margin: 8px 0 0; padding-left: 20px; font-size: 13px; color: #c9d1d9; }
-  ol li { margin-bottom: 6px; }
+  .warn strong { color: var(--accent); }
+  ol { margin: 6px 0 0; padding-left: 18px; }
+  ol li { margin-bottom: 4px; }
+  footer { margin-top: 16px; font-size: 11.5px; color: #6e7681; line-height: 1.6; text-align: center; }
+  footer a { color: #b98f3e; text-decoration: none; }
 </style>
 </head>
 <body>
 <main>
+
+  <div class="brand">
+    <svg viewBox="0 0 470 80" role="img" aria-label="MAD REPUBLIC">
+      <g>
+        <path d="M26 10 L60 40 L26 70 L26 52 L42 40 L26 28 Z" fill="#f5a524"/>
+        <path d="M52 10 L86 40 L52 70 L52 52 L68 40 L52 28 Z" fill="#ffffff" fill-opacity="0.82"/>
+      </g>
+      <text x="106" y="53" font-family="Helvetica, Arial, sans-serif" font-size="40" font-weight="700"
+            letter-spacing="1.2" fill="#ffffff">MAD REPUBLIC</text>
+    </svg>
+  </div>
+
+  <div class="hero">
+    <svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMid meet" role="img"
+         aria-label="Abstract dark scene with a gamepad silhouette">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="72%" r="52%">
+          <stop offset="0%" stop-color="#f5a524" stop-opacity="0.26"/>
+          <stop offset="100%" stop-color="#f5a524" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f5a524" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#f5a524" stop-opacity="0.05"/>
+        </linearGradient>
+      </defs>
+
+      <rect width="1000" height="200" fill="#06080b"/>
+      <ellipse cx="500" cy="150" rx="360" ry="86" fill="url(#glow)"/>
+
+      <g stroke="#f5a524" stroke-opacity="0.16">
+        <line x1="40" y1="150" x2="960" y2="150"/>
+        <line x1="500" y1="150" x2="150" y2="200"/>
+        <line x1="500" y1="150" x2="300" y2="200"/>
+        <line x1="500" y1="150" x2="420" y2="200"/>
+        <line x1="500" y1="150" x2="580" y2="200"/>
+        <line x1="500" y1="150" x2="700" y2="200"/>
+        <line x1="500" y1="150" x2="850" y2="200"/>
+        <line x1="180" y1="165" x2="820" y2="165"/>
+        <line x1="240" y1="183" x2="760" y2="183"/>
+      </g>
+
+      <g fill="none" stroke="#f5a524" stroke-opacity="0.42">
+        <polygon points="140,58 172,76 140,94 108,76"/>
+        <polygon points="872,46 898,61 872,76 846,61"/>
+        <polygon points="806,104 820,112 806,120 792,112"/>
+      </g>
+
+      <g>
+        <circle cx="358" cy="118" r="30" fill="#0c1016" stroke="#222a35"/>
+        <circle cx="642" cy="118" r="30" fill="#0c1016" stroke="#222a35"/>
+        <rect x="356" y="82" width="288" height="62" rx="31" fill="#0c1016" stroke="#222a35"/>
+        <path d="M376 84 H624" stroke="url(#rim)" stroke-width="2.5" fill="none"/>
+        <rect x="404" y="106" width="30" height="10" rx="2" fill="#f5a524" fill-opacity="0.55"/>
+        <rect x="414" y="96" width="10" height="30" rx="2" fill="#f5a524" fill-opacity="0.55"/>
+        <circle cx="562" cy="103" r="5" fill="#f5a524" fill-opacity="0.5"/>
+        <circle cx="582" cy="111" r="5" fill="#f5a524" fill-opacity="0.5"/>
+        <circle cx="542" cy="111" r="5" fill="#f5a524" fill-opacity="0.5"/>
+        <circle cx="562" cy="119" r="5" fill="#f5a524" fill-opacity="0.5"/>
+        <circle cx="472" cy="122" r="10" fill="#141a23" stroke="#2b3442"/>
+        <circle cx="528" cy="122" r="10" fill="#141a23" stroke="#2b3442"/>
+      </g>
+    </svg>
+  </div>
+
   <h1>PS4 Host</h1>
   <p class="sub">Pick the firmware your console is on, then run the jailbreak from the browser.</p>
 
@@ -73,12 +144,12 @@
       <li>A jailbreak can crash or freeze the console. Save your game and close every app first.</li>
       <li>It lasts until you power off. After a cold boot, open this page again.</li>
       <li>Do not sign in to PSN while it is running, and keep the console's automatic updates off.</li>
-      <li>Only run it on a console you own, on firmware listed below. Newer firmware has no public method.</li>
+      <li>Only run it on a console you own, on firmware listed above. Newer firmware has no public method.</li>
     </ol>
   </div>
 
   <footer>
-    Built on <a href="https://github.com/ArabPixel/WebKitty" target="_blank" rel="noopener">WebKitty</a> by ArabPixel (AGPL-3.0).
+    MAD REPUBLIC &middot; built on <a href="https://github.com/ArabPixel/WebKitty" target="_blank" rel="noopener">WebKitty</a> by ArabPixel (AGPL-3.0).
     Exploit chains by their authors: PSFree and Lapse (abc), CSSFontFace (Nathan Fargo, ufm42), Slopkit (Jordy, Sonic-Iso),
     Afterglow (well0nez, m0zz), Bad Hoist (Fire30), BPF Double Free (qwertyoruiopz), 6.7x kernel (sleirsgoevy),
     Netctrl (TheFlow), GoldHEN (GoldHEN team).
