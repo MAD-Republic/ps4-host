@@ -46,6 +46,8 @@
   .status b { color: #eafff1; font-weight: 600; }
   .status.err { border-color: #4a1218; background: #140306; color: #ff7b8c; }
 
+  .manual { margin-top: 20px; padding-top: 16px; border-top: 1px solid #141414; }
+  .manual .select { margin-bottom: 12px; }
   .row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
   .row button { height: 40px; padding: 0 16px; font-size: 13px; color: #d6d6d6; }
   .row button span.c { color: #6f6f6f; font-size: 11.5px; margin-left: 8px; }
@@ -64,15 +66,17 @@
 
   <h1>PS4 Jailbreak Host</h1>
   <div class="rule"></div>
-  <p class="select">Select your firmware</p>
-
-  <div class="grid" id="fwGrid"></div>
 
   <div id="status" class="status">Ready</div>
 
-  <div class="row">
-    <button id="autoBtn" type="button">Auto-detect<span class="c">clear my pick</span></button>
-    <button id="primeBtn" type="button">Prepare offline cache<span class="c">for the picked firmware</span></button>
+  <div class="manual">
+    <p class="select">Manual &mdash; select your firmware</p>
+    <div class="grid" id="fwGrid"></div>
+
+    <div class="row">
+      <button id="autoBtn" type="button">Auto-detect<span class="c">clear my pick</span></button>
+      <button id="primeBtn" type="button">Prepare offline cache<span class="c">for the console's firmware</span></button>
+    </div>
   </div>
 
   <footer>
@@ -181,60 +185,63 @@
 
   // Read the cache page for a firmware, find its AppCache manifest, and fetch
   // every file it lists so the console can run offline afterwards.
-  function primeCache(pin) {
-    var entry = entryFor(pin);
-    if (!entry) { report("Pick a firmware first, then press prepare offline cache.", "err"); return; }
-
+  function manifestFor(entry) {
     var pageUrl = new URL(CACHE_DIR + entry.page, window.location.href).href;
-    var files = [];
-    var manifestUrl = null;
-
-    report("Reading the cache list for <b>" + entry.label + "</b>&hellip;");
-
-    fetch(pageUrl).then(function (r) {
+    return fetch(pageUrl).then(function (r) {
       if (!r.ok) { throw new Error("cache page HTTP " + r.status); }
       return r.text();
     }).then(function (html) {
       var m = html.match(/manifest="([^"]+)"/);
       if (!m) { throw new Error("no manifest on the cache page"); }
-      manifestUrl = new URL(m[1], pageUrl).href;
-      return fetch(manifestUrl);
-    }).then(function (r) {
-      if (!r.ok) { throw new Error("manifest HTTP " + r.status); }
-      return r.text();
-    }).then(function (text) {
-      var lines = text.split(/\r?\n/);
-      var inCache = true;
-      for (var i = 0; i < lines.length; i++) {
-        var line = lines[i].replace(/^\s+|\s+$/g, "");
-        if (!line || line.charAt(0) === "#") { continue; }
-        if (line.indexOf(" ") !== -1) { continue; } // "CACHE MANIFEST" header
-        if (/^[A-Z]+:$/.test(line)) { inCache = (line === "CACHE:"); continue; }
-        if (!inCache) { continue; }
-        files.push(new URL(line, manifestUrl).href);
+      var manifestUrl = new URL(m[1], pageUrl).href;
+      return fetch(manifestUrl).then(function (r) {
+        if (!r.ok) { throw new Error("manifest HTTP " + r.status); }
+        return r.text();
+      }).then(function (text) {
+        var lines = text.split(/\r?\n/), inCache = true, out = [];
+        for (var i = 0; i < lines.length; i++) {
+          var line = lines[i].replace(/^\s+|\s+$/g, "");
+          if (!line || line.charAt(0) === "#") { continue; }
+          if (line.indexOf(" ") !== -1) { continue; } // "CACHE MANIFEST" header
+          if (/^[A-Z]+:$/.test(line)) { inCache = (line === "CACHE:"); continue; }
+          if (!inCache) { continue; }
+          out.push(new URL(line, manifestUrl).href);
+        }
+        return out;
+      });
+    });
+  }
+
+  function primeCache(entries, label) {
+    report("Reading the cache list&hellip;");
+    Promise.all(entries.map(manifestFor)).then(function (lists) {
+      var files = [], seen = {};
+      for (var i = 0; i < lists.length; i++) {
+        for (var j = 0; j < lists[i].length; j++) {
+          var u = lists[i][j];
+          if (!seen[u]) { seen[u] = 1; files.push(u); }
+        }
       }
-      if (!files.length) { throw new Error("manifest listed no files"); }
-      return files;
-    }).then(function (list) {
+      if (!files.length) { report("Nothing to cache: the manifests listed no files.", "err"); return; }
+
       var started = 0, finished = 0, failed = [];
       var WORKERS = 4;
 
       function summary() {
-        var ok = list.length - failed.length;
-        var text = "Ready &mdash; offline cache complete for <b>" + entry.label + "</b>: " +
-          ok + " of " + list.length + " files stored.";
+        var ok = files.length - failed.length;
         if (failed.length) {
-          report("Offline cache incomplete for <b>" + entry.label + "</b>: " + ok + " of " + list.length +
+          report("Offline cache incomplete for <b>" + label + "</b>: " + ok + " of " + files.length +
             " files.<br>Failed: " + failed.slice(0, 5).join(", ") +
             (failed.length > 5 ? " and " + (failed.length - 5) + " more" : ""), "err");
         } else {
-          report(text + " Open the host, then you can turn the internet off.", "");
+          report("Ready &mdash; offline cache complete for <b>" + label + "</b>: " + ok + " of " +
+            files.length + " files stored. You can turn the internet off now.", "");
         }
       }
 
       function worker() {
-        if (started >= list.length) { return; }
-        var url = list[started];
+        if (started >= files.length) { return; }
+        var url = files[started];
         started++;
         fetch(url, { cache: "default" }).then(function (r) {
           if (!r.ok) { failed.push(url.split("/").pop() + " (" + r.status + ")"); }
@@ -242,12 +249,12 @@
           failed.push(url.split("/").pop() + " (network)");
         }).then(function () {
           finished++;
-          report("Caching <b>" + entry.label + "</b>: " + finished + " of " + list.length + " files&hellip;");
-          if (finished >= list.length) { summary(); } else { worker(); }
+          report("Caching <b>" + label + "</b>: " + finished + " of " + files.length + " files&hellip;");
+          if (finished >= files.length) { summary(); } else { worker(); }
         });
       }
 
-      for (var w = 0; w < WORKERS && w < list.length; w++) { worker(); }
+      for (var w = 0; w < WORKERS && w < files.length; w++) { worker(); }
     }, function (err) {
       report("Could not prepare the cache: " + err.message + ".", "err");
     });
@@ -255,8 +262,10 @@
 
   document.getElementById("primeBtn").onclick = function () {
     var pin = selected || detectedFirmware();
-    if (!pin) { report("Pick a firmware first, then press prepare offline cache.", "err"); return; }
-    primeCache(pin);
+    var entry = pin ? entryFor(pin) : null;
+    if (entry) { primeCache([entry], entry.label); return; }
+    // No firmware known (not on the console yet): cache every chain in one go.
+    primeCache(FIRMWARES, "all firmwares");
   };
 
   buildGrid();
@@ -266,12 +275,17 @@
   if (stored) { selected = stored; }
   paint();
 
-  if (stored && entryFor(stored)) {
-    report("Ready &mdash; pinned to <b>" + entryFor(stored).label + "</b>.");
-  } else if (detected) {
-    report("Ready &mdash; console reports firmware <b>" + detected + "</b>.");
+  if (detected) {
+    // Straight in, the way GamerHack does it: no firmware pick, no start button.
+    try {
+      if (window.localStorage.getItem("autoJb") === null) { window.localStorage.setItem("autoJb", "true"); }
+    } catch (e) {}
+    report("Console detected &mdash; firmware <b>" + detected + "</b>. Starting the host&hellip;");
+    window.setTimeout(function () { window.location.replace(BASE + "index.html"); }, 250);
+  } else if (stored && entryFor(stored)) {
+    report("Ready &mdash; pinned to <b>" + entryFor(stored).label + "</b>. Open this page on the PS4 to run it.");
   } else {
-    report("Ready &mdash; pick your firmware, or open this page on the PS4 and it reads it by itself.");
+    report("Ready &mdash; open this page on the PS4 and it starts by itself. No console here, so use the buttons below.");
   }
 
   // Keep WebKitty's own UI dark by default.
