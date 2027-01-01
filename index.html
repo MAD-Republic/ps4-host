@@ -3,157 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>MAD REPUBLIC — PS4 Host</title>
+<title>MAD REPUBLIC — PS4 Jailbreak Host</title>
 <style>
-  :root { color-scheme: dark; --accent: #f5a524; --bg: #06080b; --panel: #10141a; --line: #1e2530; --text: #e6e8eb; --muted: #8b949e; }
+  :root { color-scheme: dark; --crimson: #c8102e; --green: #22c55e; --text: #e8eaed; --muted: #8b949e; --line: #1c1c1c; }
   * { box-sizing: border-box; }
+  html, body { background: #000; }
   body {
-    margin: 0; background: var(--bg); color: var(--text);
+    margin: 0; color: var(--text); background: #000;
     font: 15px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    padding: 16px 16px 32px;
+    padding: 26px 18px 34px;
   }
-  main { max-width: 1000px; margin: 0 auto; }
+  main { max-width: 900px; margin: 0 auto; text-align: center; }
 
-  .brand { display: flex; justify-content: center; margin: 2px 0 10px; }
-  .brand svg { height: 52px; width: auto; max-width: 100%; display: block; }
+  .brand { display: block; width: 238px; max-width: 82%; height: auto; margin: 0 auto 16px; }
 
-  .hero { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #06080b; }
-  .hero svg { display: block; width: 100%; height: auto; }
+  h1 {
+    font-size: 21px; font-weight: 700; letter-spacing: 3px; margin: 0 0 10px;
+    text-transform: uppercase;
+  }
+  .rule { width: 64px; height: 3px; background: var(--crimson); margin: 0 auto 10px; border-radius: 2px; }
+  .select {
+    margin: 0 0 16px; font-size: 12.5px; letter-spacing: 2.2px; color: var(--muted); text-transform: uppercase;
+  }
 
-  h1 { font-size: 17px; margin: 0 0 2px; text-align: center; letter-spacing: .6px; font-weight: 600; }
-  .sub { margin: 0 0 12px; color: var(--muted); font-size: 13px; text-align: center; }
+  .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto; }
+  button {
+    font: inherit; color: var(--text); background: #0a0a0a; border: 1px solid #262626;
+    border-radius: 8px; cursor: pointer; text-align: center; padding: 0 8px;
+    transition: border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  button:hover, button:focus { border-color: #6b6b6b; background: #141414; outline: none; }
+  button.fw { width: 96px; height: 46px; font-size: 15px; font-weight: 600; letter-spacing: .4px; }
+  button.fw.active { border-color: var(--crimson); background: #1a0206; color: #fff; }
+  button.fw.crimson { border-color: var(--crimson); color: #ff5a72; }
+  button.fw.crimson.active { background: #1a0206; color: #fff; }
 
   .status {
-    border: 1px solid var(--line); background: var(--panel); border-radius: 10px;
-    padding: 10px 13px; font-size: 13.5px; color: #c9d1d9; margin-bottom: 12px; min-height: 42px;
+    display: inline-block; margin: 18px auto 0; padding: 9px 16px; border-radius: 999px;
+    font-size: 13px; border: 1px solid #1f3a29; background: #04120a; color: var(--green);
+    min-height: 36px; max-width: 100%;
   }
-  .status b { color: #fff; }
-  .status.ok { border-color: #6b5320; color: #f0c877; }
-  .status.err { border-color: #7f2b2b; color: #ff9b9b; }
+  .status b { color: #eafff1; font-weight: 600; }
+  .status.err { border-color: #4a1218; background: #140306; color: #ff7b8c; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
-  button {
-    font: inherit; color: var(--text); background: #0f141b; border: 1px solid #232b36;
-    border-radius: 9px; padding: 9px 10px; cursor: pointer; text-align: left;
-    min-height: 50px; transition: border-color .15s ease, background .15s ease;
-  }
-  button:hover, button:focus { border-color: var(--accent); background: #151b24; outline: none; }
-  button .v { display: block; font-size: 15px; font-weight: 600; letter-spacing: .2px; }
-  button .c { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
-  button.active { border-color: var(--accent); background: #1b1710; }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-  .row button { flex: 1 1 240px; text-align: center; }
-  .warn {
-    margin-top: 14px; border: 1px solid #4d3a12; background: #120e05; color: #dcbe86;
-    border-radius: 10px; padding: 12px 14px; font-size: 12.5px;
-  }
-  .warn strong { color: var(--accent); }
-  ol { margin: 6px 0 0; padding-left: 18px; }
-  ol li { margin-bottom: 4px; }
-  footer { margin-top: 16px; font-size: 11.5px; color: #6e7681; line-height: 1.6; text-align: center; }
-  footer a { color: #b98f3e; text-decoration: none; }
+  .row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .row button { height: 40px; padding: 0 16px; font-size: 13px; color: #d6d6d6; }
+  .row button span.c { color: #6f6f6f; font-size: 11.5px; margin-left: 8px; }
+
+  footer { margin-top: 22px; border-top: 1px solid #161616; padding-top: 14px; font-size: 12px; color: #7a7a7a; line-height: 1.65; }
+  footer .risk { color: #b9b9b9; }
+  footer .risk strong { color: #ff5a72; font-weight: 600; }
+  footer .credit { margin-top: 8px; color: #6f6f6f; letter-spacing: .3px; }
+  footer a { color: #9a9a9a; text-decoration: none; }
 </style>
 </head>
 <body>
 <main>
 
-  <div class="brand">
-    <svg viewBox="0 0 470 80" role="img" aria-label="MAD REPUBLIC">
-      <g>
-        <path d="M26 10 L60 40 L26 70 L26 52 L42 40 L26 28 Z" fill="#f5a524"/>
-        <path d="M52 10 L86 40 L52 70 L52 52 L68 40 L52 28 Z" fill="#ffffff" fill-opacity="0.82"/>
-      </g>
-      <text x="106" y="53" font-family="Helvetica, Arial, sans-serif" font-size="40" font-weight="700"
-            letter-spacing="1.2" fill="#ffffff">MAD REPUBLIC</text>
-    </svg>
-  </div>
+  <img class="brand" src="./assets/mad-republic-logo.png" alt="MAD REPUBLIC" width="238" height="159">
 
-  <div class="hero">
-    <svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMid meet" role="img"
-         aria-label="Abstract dark scene with a gamepad silhouette">
-      <defs>
-        <radialGradient id="glow" cx="50%" cy="72%" r="52%">
-          <stop offset="0%" stop-color="#f5a524" stop-opacity="0.26"/>
-          <stop offset="100%" stop-color="#f5a524" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f5a524" stop-opacity="0.85"/>
-          <stop offset="100%" stop-color="#f5a524" stop-opacity="0.05"/>
-        </linearGradient>
-      </defs>
-
-      <rect width="1000" height="200" fill="#06080b"/>
-      <ellipse cx="500" cy="150" rx="360" ry="86" fill="url(#glow)"/>
-
-      <g stroke="#f5a524" stroke-opacity="0.16">
-        <line x1="40" y1="150" x2="960" y2="150"/>
-        <line x1="500" y1="150" x2="150" y2="200"/>
-        <line x1="500" y1="150" x2="300" y2="200"/>
-        <line x1="500" y1="150" x2="420" y2="200"/>
-        <line x1="500" y1="150" x2="580" y2="200"/>
-        <line x1="500" y1="150" x2="700" y2="200"/>
-        <line x1="500" y1="150" x2="850" y2="200"/>
-        <line x1="180" y1="165" x2="820" y2="165"/>
-        <line x1="240" y1="183" x2="760" y2="183"/>
-      </g>
-
-      <g fill="none" stroke="#f5a524" stroke-opacity="0.42">
-        <polygon points="140,58 172,76 140,94 108,76"/>
-        <polygon points="872,46 898,61 872,76 846,61"/>
-        <polygon points="806,104 820,112 806,120 792,112"/>
-      </g>
-
-      <g>
-        <circle cx="342" cy="136" r="42" fill="#0c1016" stroke="#222a35" stroke-width="2"/>
-        <circle cx="658" cy="136" r="42" fill="#0c1016" stroke="#222a35" stroke-width="2"/>
-        <rect x="352" y="84" width="296" height="72" rx="36" fill="#0c1016" stroke="#222a35" stroke-width="2"/>
-        <path d="M372 86 H628" stroke="url(#rim)" stroke-width="2.5" fill="none"/>
-        <rect x="398" y="116" width="30" height="9" rx="2" fill="#f5a524" fill-opacity="0.6"/>
-        <rect x="408" y="106" width="9" height="29" rx="2" fill="#f5a524" fill-opacity="0.6"/>
-        <circle cx="474" cy="122" r="11" fill="#141a23" stroke="#2b3442" stroke-width="2"/>
-        <circle cx="526" cy="122" r="11" fill="#141a23" stroke="#2b3442" stroke-width="2"/>
-        <circle cx="586" cy="108" r="5" fill="#f5a524" fill-opacity="0.55"/>
-        <circle cx="602" cy="120" r="5" fill="#f5a524" fill-opacity="0.55"/>
-        <circle cx="586" cy="132" r="5" fill="#f5a524" fill-opacity="0.55"/>
-        <circle cx="570" cy="120" r="5" fill="#f5a524" fill-opacity="0.55"/>
-      </g>
-    </svg>
-  </div>
-
-  <h1>PS4 Host</h1>
-  <p class="sub">Pick the firmware your console is on, then run the jailbreak from the browser.</p>
-
-  <div id="status" class="status">Checking console&hellip;</div>
+  <h1>PS4 Jailbreak Host</h1>
+  <div class="rule"></div>
+  <p class="select">Select your firmware</p>
 
   <div class="grid" id="fwGrid"></div>
 
-  <div class="row">
-    <button id="autoBtn" class="wide" type="button">
-      <span class="v">Auto-detect</span>
-      <span class="c">clear my pick and let the page read the console</span>
-    </button>
-    <button id="primeBtn" class="wide" type="button">
-      <span class="v">Prepare offline cache</span>
-      <span class="c">download everything for the picked firmware</span>
-    </button>
-  </div>
+  <div id="status" class="status">Ready</div>
 
-  <div class="warn">
-    <strong>Run this at your own risk.</strong>
-    <ol>
-      <li>A jailbreak can crash or freeze the console. Save your game and close every app first.</li>
-      <li>It lasts until you power off. After a cold boot, open this page again.</li>
-      <li>Do not sign in to PSN while it is running, and keep the console's automatic updates off.</li>
-      <li>Only run it on a console you own, on firmware listed above. Newer firmware has no public method.</li>
-    </ol>
+  <div class="row">
+    <button id="autoBtn" type="button">Auto-detect<span class="c">clear my pick</span></button>
+    <button id="primeBtn" type="button">Prepare offline cache<span class="c">for the picked firmware</span></button>
   </div>
 
   <footer>
-    MAD REPUBLIC &middot; built on <a href="https://github.com/ArabPixel/WebKitty" target="_blank" rel="noopener">WebKitty</a> by ArabPixel (AGPL-3.0).
-    Exploit chains by their authors: PSFree and Lapse (abc), CSSFontFace (Nathan Fargo, ufm42), Slopkit (Jordy, Sonic-Iso),
-    Afterglow (well0nez, m0zz), Bad Hoist (Fire30), BPF Double Free (qwertyoruiopz), 6.7x kernel (sleirsgoevy),
-    Netctrl (TheFlow), GoldHEN (GoldHEN team).
-    <br>Source and licences: <a href="./NOTICE.md">NOTICE</a> &middot; <a href="https://github.com/MAD-Republic/ps4-host">repository</a>.
+    <div class="risk">
+      <strong>Run this at your own risk.</strong>
+      Save your game and close every app first. The jailbreak lasts until you power off, so open this page again after a cold boot.
+      Do not sign in to PSN while it runs, and keep the console's automatic updates off. Only run it on a console you own,
+      on a firmware listed above.
+    </div>
+    <div class="credit">
+      Payload by SiSTRo &middot; GoldHEN &middot; hosted by MAD Republic<br>
+      Chains and payloads by their authors &middot; host software <a href="https://github.com/ArabPixel/WebKitty">WebKitty</a> (AGPL-3.0) &middot;
+      <a href="./NOTICE.md">notices</a> &middot; <a href="https://github.com/MAD-Republic/ps4-host">source</a>
+</div>
   </footer>
 </main>
 
@@ -164,35 +97,27 @@
   var BASE = "./webkitty/";
   var CACHE_DIR = BASE + "includes/caches/";
 
-  // Every entry here is a firmware WebKitty has a chain for.
+  // label is what the button shows; pin is the firmware version WebKitty is told
+  // to use (every version in the label's range shares one chain and one cache).
   var FIRMWARES = [
-    { v: "5.05",  chain: "BPF Double Free",     page: "cache473-507.html" },
-    { v: "6.72",  chain: "Bad Hoist / CSSFontFace", page: "cache6xx.html" },
-    { v: "7.00",  chain: "PSFree + Lapse",      page: "cache7xx.html" },
-    { v: "7.55",  chain: "PSFree + Lapse",      page: "cache7xx.html" },
-    { v: "8.00",  chain: "PSFree + Lapse",      page: "cache8xx.html" },
-    { v: "8.52",  chain: "PSFree + Lapse",      page: "cache8xx.html" },
-    { v: "9.00",  chain: "PSFree / CSSFontFace", page: "cache9xx.html" },
-    { v: "9.60",  chain: "PSFree + Lapse",      page: "cache9xx.html" },
-    { v: "10.00", chain: "Wobkot / Slopkit",    page: "cache10xx.html" },
-    { v: "10.71", chain: "Wobkot / Slopkit",    page: "cache10xx.html" },
-    { v: "11.00", chain: "Wobkot / Slopkit",    page: "cache11xx.html" },
-    { v: "11.52", chain: "Wobkot / Slopkit",    page: "cache11xx.html" },
-    { v: "12.00", chain: "Wobkot + Afterglow",  page: "cache12xx.html" },
-    { v: "12.52", chain: "Wobkot + Afterglow",  page: "cache12xx.html" },
-    { v: "13.00", chain: "Slopkit + Relapse",   page: "cache1300.html" },
-    { v: "13.02", chain: "Slopkit + Relapse",   page: "cache1302-1352.html" },
-    { v: "13.52", chain: "Slopkit + Relapse",   page: "cache1302-1352.html" },
-    { v: "14.00", chain: "Slopkit + Afterglow", page: "cache140x.html" },
-    { v: "14.02", chain: "Slopkit + Afterglow", page: "cache140x.html" }
+    { label: "5.05",  pin: "5.05",  page: "cache473-507.html",   chain: "BPF Double Free" },
+    { label: "6.72",  pin: "6.72",  page: "cache6xx.html",       chain: "Bad Hoist / CSSFontFace" },
+    { label: "7.xx",  pin: "7.55",  page: "cache7xx.html",       chain: "PSFree + Lapse" },
+    { label: "8.xx",  pin: "8.52",  page: "cache8xx.html",       chain: "PSFree + Lapse" },
+    { label: "9.00",  pin: "9.00",  page: "cache9xx.html",       chain: "PSFree + Lapse", crimson: true },
+    { label: "10.xx", pin: "10.71", page: "cache10xx.html",      chain: "Wobkot / Slopkit" },
+    { label: "11.xx", pin: "11.52", page: "cache11xx.html",      chain: "Wobkot / Slopkit" },
+    { label: "12.xx", pin: "12.52", page: "cache12xx.html",      chain: "Wobkot + Afterglow" },
+    { label: "13.xx", pin: "13.52", page: "cache1302-1352.html", chain: "Slopkit + Relapse" },
+    { label: "14.00", pin: "14.00", page: "cache140x.html",      chain: "Slopkit + Afterglow" },
+    { label: "14.02", pin: "14.02", page: "cache140x.html",      chain: "Slopkit + Afterglow" }
   ];
 
   var statusEl = document.getElementById("status");
-  var primeEl = document.getElementById("primeBtn");
   var grid = document.getElementById("fwGrid");
   var selected = null;
 
-  function setStatus(html, cls) {
+  function report(html, cls) {
     statusEl.className = "status" + (cls ? " " + cls : "");
     statusEl.innerHTML = html;
   }
@@ -202,32 +127,31 @@
     return m ? m[1] : null;
   }
 
-  function store(key, value) {
-    try { window.sessionStorage.setItem(key, value); return true; } catch (e) { return false; }
-  }
-  function readStore(key) {
-    try { return window.sessionStorage.getItem(key); } catch (e) { return null; }
-  }
-  function clearStore(key) {
-    try { window.sessionStorage.removeItem(key); } catch (e) {}
+  function store(key, value) { try { window.sessionStorage.setItem(key, value); return true; } catch (e) { return false; } }
+  function readStore(key) { try { return window.sessionStorage.getItem(key); } catch (e) { return null; } }
+  function clearStore(key) { try { window.sessionStorage.removeItem(key); } catch (e) {} }
+
+  function entryFor(pin) {
+    for (var i = 0; i < FIRMWARES.length; i++) {
+      if (FIRMWARES[i].pin === pin) { return FIRMWARES[i]; }
+    }
+    return null;
   }
 
   function paint() {
     var buttons = grid.getElementsByTagName("button");
     for (var i = 0; i < buttons.length; i++) {
-      if (buttons[i].getAttribute("data-fw") === selected) {
-        buttons[i].className = "active";
-      } else {
-        buttons[i].className = "";
-      }
+      var b = buttons[i];
+      var on = b.getAttribute("data-fw") === selected;
+      b.className = "fw" + (b.getAttribute("data-crimson") ? " crimson" : "") + (on ? " active" : "");
     }
   }
 
   function pick(entry) {
-    selected = entry.v;
-    store("fwOverride", entry.v);
+    selected = entry.pin;
+    store("fwOverride", entry.pin);
     paint();
-    setStatus("Selected <b>" + entry.v + "</b> &mdash; " + entry.chain + ". Opening the host&hellip;", "ok");
+    report("Ready &mdash; <b>" + entry.label + "</b> &middot; " + entry.chain + ". Opening the host&hellip;");
     window.location.href = BASE + "index.html";
   }
 
@@ -236,8 +160,11 @@
       (function (entry) {
         var b = document.createElement("button");
         b.type = "button";
-        b.setAttribute("data-fw", entry.v);
-        b.innerHTML = '<span class="v">' + entry.v + '</span><span class="c">' + entry.chain + "</span>";
+        b.className = "fw" + (entry.crimson ? " crimson" : "");
+        b.setAttribute("data-fw", entry.pin);
+        b.setAttribute("title", entry.chain);
+        if (entry.crimson) { b.setAttribute("data-crimson", "1"); }
+        b.textContent = entry.label;
         b.onclick = function () { pick(entry); };
         grid.appendChild(b);
       })(FIRMWARES[i]);
@@ -248,29 +175,21 @@
     clearStore("fwOverride");
     selected = null;
     paint();
-    setStatus("Auto-detect on. Opening the host&hellip;", "ok");
+    report("Ready &mdash; auto-detect. Opening the host&hellip;");
     window.location.href = BASE + "index.html";
   };
 
   // Read the cache page for a firmware, find its AppCache manifest, and fetch
   // every file it lists so the console can run offline afterwards.
-  function primeCache(version) {
-    var entry = null;
-    for (var i = 0; i < FIRMWARES.length; i++) {
-      if (FIRMWARES[i].v === version) { entry = FIRMWARES[i]; }
-    }
-    if (!entry) { setStatus("Pick a firmware first, then press prepare offline cache.", "err"); return; }
+  function primeCache(pin) {
+    var entry = entryFor(pin);
+    if (!entry) { report("Pick a firmware first, then press prepare offline cache.", "err"); return; }
 
     var pageUrl = new URL(CACHE_DIR + entry.page, window.location.href).href;
     var files = [];
     var manifestUrl = null;
 
-    function report(text, cls) {
-      statusEl.className = "status" + (cls ? " " + cls : "");
-      statusEl.innerHTML = text;
-    }
-
-    report("Reading the cache list for <b>" + version + "</b>&hellip;");
+    report("Reading the cache list for <b>" + entry.label + "</b>&hellip;");
 
     fetch(pageUrl).then(function (r) {
       if (!r.ok) { throw new Error("cache page HTTP " + r.status); }
@@ -302,14 +221,14 @@
 
       function summary() {
         var ok = list.length - failed.length;
-        var text = "Offline cache ready for <b>" + version + "</b>: " + ok + " of " + list.length + " files stored in the browser cache.";
+        var text = "Ready &mdash; offline cache complete for <b>" + entry.label + "</b>: " +
+          ok + " of " + list.length + " files stored.";
         if (failed.length) {
-          text = "Offline cache incomplete for <b>" + version + "</b>: " + ok + " of " + list.length + " files." +
-            "<br>Failed: " + failed.slice(0, 5).join(", ") +
-            (failed.length > 5 ? " and " + (failed.length - 5) + " more" : "");
-          report(text, "err");
+          report("Offline cache incomplete for <b>" + entry.label + "</b>: " + ok + " of " + list.length +
+            " files.<br>Failed: " + failed.slice(0, 5).join(", ") +
+            (failed.length > 5 ? " and " + (failed.length - 5) + " more" : ""), "err");
         } else {
-          report(text + "<br>Open the host and run the jailbreak. After that you can turn the internet off.", "ok");
+          report(text + " Open the host, then you can turn the internet off.", "");
         }
       }
 
@@ -323,7 +242,7 @@
           failed.push(url.split("/").pop() + " (network)");
         }).then(function () {
           finished++;
-          report("Caching <b>" + version + "</b>: " + finished + " of " + list.length + " files&hellip;");
+          report("Caching <b>" + entry.label + "</b>: " + finished + " of " + list.length + " files&hellip;");
           if (finished >= list.length) { summary(); } else { worker(); }
         });
       }
@@ -334,10 +253,10 @@
     });
   }
 
-  primeEl.onclick = function () {
-    var version = selected || detectedFirmware();
-    if (!version) { setStatus("Pick a firmware first, then press prepare offline cache.", "err"); return; }
-    primeCache(version);
+  document.getElementById("primeBtn").onclick = function () {
+    var pin = selected || detectedFirmware();
+    if (!pin) { report("Pick a firmware first, then press prepare offline cache.", "err"); return; }
+    primeCache(pin);
   };
 
   buildGrid();
@@ -347,13 +266,12 @@
   if (stored) { selected = stored; }
   paint();
 
-  if (detected) {
-    setStatus("Console reported firmware <b>" + detected + "</b>. " +
-      (stored ? "Pinned to <b>" + stored + "</b>." : "Pick it below to run, or just open the host."), "ok");
-  } else if (stored) {
-    setStatus("Pinned to <b>" + stored + "</b>. Open this page on the PS4 to run it.", "ok");
+  if (stored && entryFor(stored)) {
+    report("Ready &mdash; pinned to <b>" + entryFor(stored).label + "</b>.");
+  } else if (detected) {
+    report("Ready &mdash; console reports firmware <b>" + detected + "</b>.");
   } else {
-    setStatus("No console detected. On the PS4 this reads the firmware by itself; the buttons are for pinning it manually.");
+    report("Ready &mdash; pick your firmware, or open this page on the PS4 and it reads it by itself.");
   }
 
   // Keep WebKitty's own UI dark by default.
